@@ -1,0 +1,287 @@
+/* ──────────────────────────────────────────────────────────────
+   NASS Design System — Colors & Type
+   Source: Identity/Tokens frame (node 1484:6497) in NASS.fig
+   ────────────────────────────────────────────────────────────── */
+
+/* — Fonts —
+   Anybody (variable) is used as the display/wordmark face.
+   Avenir Next is the UI/body face.
+   Smooch is the script accent (Google Fonts — substituted for the
+   Smooch TTF which wasn't provided).                              */
+
+@font-face {
+  font-family: "Anybody";
+  src: url("./fonts/Anybody-Regular.ttf") format("truetype-variations"),
+       url("./fonts/Anybody-Regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 50% 200%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anybody";
+  src: url("./fonts/Anybody-Bold.ttf") format("truetype-variations"),
+       url("./fonts/Anybody-Bold.ttf") format("truetype");
+  font-weight: 700 900;
+  font-stretch: 50% 200%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Avenir Next";
+  src: url("./fonts/AvenirNext.ttc") format("truetype-collection"),
+       url("./fonts/AvenirNext.ttc") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Avenir";
+  src: url("./fonts/Avenir-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Avenir";
+  src: url("./fonts/Avenir-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Avenir";
+  src: url("./fonts/Avenir-Book.ttf") format("truetype");
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Avenir";
+  src: url("./fonts/Avenir-Heavy.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Avenir";
+  src: url("./fonts/Avenir-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Smooch — script accent. Pulled from Google Fonts as the TTF was
+   not provided. Flag to the user: swap with licensed file if needed. */
+@import url("https://fonts.googleapis.com/css2?family=Smooch&display=swap");
+
+:root {
+  /* ─── Font families ─── */
+  --font-display: "Anybody", "Anybody Variable", "Arial Black", sans-serif;
+  --font-ui:      "Avenir Next", "Avenir", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-script:  "Smooch", "Brush Script MT", cursive;
+
+  /* ─── Core palette (from Identity/Tokens) ─── */
+  --color-primary:   #0038FF;   /* Electric blue — primary brand */
+  --color-secondary: #B8A7D3;   /* Lavender — seasonal / mood */
+  --color-highlight: #FAFF00;   /* Neon yellow — highlight */
+  --color-contrast:  #000000;   /* Black — contrast */
+  --color-white:     #FFFFFF;
+
+  /* ─── Neutrals ─── */
+  --color-grey-60:    #959595;  /* primary grey (body text muted) */
+  --color-black-6:    #F5F5F5;  /* black-at-6% tint (card bg) */
+  --color-grey-line:  #DCDCDC;  /* hairline / separator */
+  --color-grey-label: #F2F2F2;  /* quiet field label / fill */
+  --color-grey-field: #F0F0F0;  /* field/chip background */
+
+  /* ─── Mood — seasonal extra colors ─── */
+  --mood-violet:  #804DA9;
+  --mood-pink:    #FAC2FF;
+  --mood-sand:    #F9EADA;
+  --mood-clay:    #B7B2A9;
+  --mood-teal:    #5D7473;
+
+  /* ─── Signal — functional / ancillary ─── */
+  --signal-cyan:   #01A4D3;     /* link / info */
+  --signal-red:    #FF0000;     /* error / danger */
+  --signal-green:  #00FF38;     /* success */
+  --signal-magenta:#FF005C;     /* alert shadow */
+  --signal-purple: #9133D1;
+
+  /* ─── Semantic foreground / background ─── */
+  --fg-1: var(--color-contrast);      /* primary text */
+  --fg-2: var(--color-grey-60);       /* secondary text */
+  --fg-3: #B7B2A9;                    /* tertiary / disabled */
+  --fg-inv: var(--color-white);
+
+  --bg-1: var(--color-white);         /* primary surface */
+  --bg-2: var(--color-black-6);       /* card / section */
+  --bg-3: var(--color-grey-field);    /* field / chip */
+  --bg-inv: var(--color-contrast);    /* inverted surface */
+
+  --border-1: var(--color-grey-line);
+  --border-2: #E9E9E9;
+
+  /* ─── Radii (observed across the app) ─── */
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;    /* dominant card/sheet radius */
+  --radius-xl: 34px;    /* iOS frame radius */
+  --radius-pill: 999px; /* buttons, chips, tags */
+
+  /* ─── Spacing scale ─── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;      /* screen gutter */
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-10: 64px;
+
+  /* ─── Shadows / elevation ───
+     NASS UI is mostly flat. The only real shadow pattern is the
+     neon "alert glow" used on hero CTAs (magenta underglow).      */
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --shadow-sheet: 0 -8px 40px rgba(0, 0, 0, 0.10);
+  --shadow-glow-magenta: 0 0 30px rgba(255, 0, 92, 0.55);
+  --shadow-glow-highlight: 0 0 40px rgba(250, 255, 0, 0.45);
+
+  /* ─── Motion ─── */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 360ms;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Typography scale
+   Avenir Next drives UI. Anybody is the condensed display face
+   used for the wordmark and bold editorial headers.
+   Smooch is a decorative one-off.
+   ───────────────────────────────────────────────────────────── */
+
+/* Display — Anybody, very wide + condensed variable axes */
+.type-display-xl {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 150%;
+  font-size: clamp(56px, 8vw, 120px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.type-display-lg {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 150%;
+  font-size: 60px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.type-display-md {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 150%;
+  font-size: 45px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.type-display-sm {
+  font-family: var(--font-display);
+  font-weight: 375;
+  font-stretch: 150%;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.type-display-xs {
+  font-family: var(--font-display);
+  font-weight: 375;
+  font-stretch: 150%;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Editorial headers — Avenir Next very large */
+.type-hero {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 68px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.type-title-xl {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.type-title-lg {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+}
+.type-title-md {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 22.5px;
+  line-height: 1.2;
+}
+.type-title-sm {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+/* Body */
+.type-body {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.type-body-md {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.type-body-sm {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* Script accent */
+.type-script {
+  font-family: var(--font-script);
+  font-size: 48px;
+  line-height: 1;
+}
+
+/* Semantic element defaults — safe to cascade */
+h1 { font-family: var(--font-ui); font-weight: 500; font-size: 42px; line-height: 1; letter-spacing: -0.01em; margin: 0; }
+h2 { font-family: var(--font-ui); font-weight: 500; font-size: 28px; line-height: 36px; letter-spacing: -0.01em; margin: 0; }
+h3 { font-family: var(--font-ui); font-weight: 600; font-size: 18px; line-height: 1.3; margin: 0; }
+h4 { font-family: var(--font-ui); font-weight: 600; font-size: 16px; line-height: 1.3; margin: 0; }
+p  { font-family: var(--font-ui); font-weight: 400; font-size: 18px; line-height: 1.45; margin: 0; }
+small { font-family: var(--font-ui); font-weight: 500; font-size: 13px; line-height: 1; }
+code, kbd, pre { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace; font-size: 13px; }

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Nastya's Playlist — NɅSS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Smooch&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="nass/colors_and_type.css"/>
+<style>
+  :root {
+    --surface: var(--color-white);
+    --ink: var(--color-contrast);
+    --muted: var(--color-grey-60);
+    --hair: var(--color-grey-line);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--surface); color: var(--ink); font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+  body { min-height: 100vh; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; border: 0; background: none; cursor: pointer; color: inherit; }
+
+  /* ───── Page shell ───── */
+  .page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  /* ───── Top bar ───── */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 20px 0;
+  }
+  .topbar .mark { height: 16px; width: auto; display: block; }
+  @media (min-width: 900px) {
+    .topbar { padding: 32px 48px 0; }
+    .topbar .mark { height: 20px; }
+  }
+
+  /* ───── Hero / main ───── */
+  main { display: flex; align-items: center; justify-content: center; padding: 24px 20px 32px; }
+  .stage {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  @media (min-width: 900px) {
+    main { padding: 40px 48px; }
+    .stage { max-width: 640px; gap: 36px; }
+  }
+
+  /* ── Heading block ── */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .eyebrow .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 0 var(--color-primary);
+    animation: pulse 1.8s var(--ease-out) infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 56, 255, 0.45); }
+    100% { box-shadow: 0 0 0 10px rgba(0, 56, 255, 0); }
+  }
+
+  .headline {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: clamp(44px, 11vw, 80px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .headline em {
+    font-style: normal;
+    font-family: var(--font-script);
+    font-weight: 400;
+    -webkit-text-stroke: 0.5px currentColor;
+    letter-spacing: 0;
+    font-size: 1.1em;
+    line-height: 0.85;
+    display: inline-block;
+    transform: translateY(0.02em) rotate(-4deg);
+    color: var(--color-primary);
+    margin-bottom: 0.08em;
+  }
+  @media (min-width: 900px) {
+    .headline em {
+      -webkit-text-stroke: 0;
+      font-size: 1.15em;
+      line-height: 0.6;
+      transform: translateY(0.08em) rotate(-4deg);
+      margin-bottom: 0;
+    }
+  }
+  .subline {
+    font-family: var(--font-ui);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 38ch;
+    text-wrap: pretty;
+    margin: 0;
+  }
+  @media (min-width: 900px) {
+    .subline { font-size: 19px; }
+  }
+
+  /* ── Variant: editorial (Anybody display) ── */
+  .layout-editorial .headline {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 150%;
+    text-transform: uppercase;
+    font-size: clamp(56px, 14vw, 108px);
+    line-height: 0.92;
+    letter-spacing: 0;
+  }
+  .layout-editorial .headline em {
+    font-family: var(--font-script);
+    font-weight: 400;
+    text-transform: none;
+    font-stretch: 100%;
+    font-size: 0.62em;
+    color: var(--color-primary);
+    transform: translateY(-0.04em) rotate(-6deg);
+    display: inline-block;
+    margin-right: 0.08em;
+  }
+
+  /* ── Variant: accent (highlight yellow slab) ── */
+  .layout-accent { background: var(--color-highlight); }
+  .layout-accent .topbar .meta { color: var(--color-contrast); }
+  .layout-accent .subline { color: rgba(0,0,0,0.65); }
+  .layout-accent .eyebrow { color: rgba(0,0,0,0.65); }
+  .layout-accent .eyebrow .pulse { background: var(--color-contrast); }
+  @keyframes pulse-black {
+    0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.45); }
+    100% { box-shadow: 0 0 0 10px rgba(0, 0, 0, 0); }
+  }
+  .layout-accent .eyebrow .pulse { animation-name: pulse-black; }
+  .layout-accent .platform-btn {
+    background: var(--color-contrast);
+    color: var(--color-white);
+    border-color: var(--color-contrast);
+  }
+  .layout-accent .platform-btn:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  .layout-accent .cta-feature {
+    background: var(--color-contrast);
+    color: var(--color-white);
+  }
+  .layout-accent .cta-feature:hover {
+    background: var(--color-primary);
+  }
+  .layout-accent .divider-label { color: rgba(0,0,0,0.55); }
+  .layout-accent .divider-label::before,
+  .layout-accent .divider-label::after { background: rgba(0,0,0,0.2); }
+  .layout-accent .headline em { color: var(--color-contrast); }
+
+  /* ───── Platform buttons ───── */
+  .platforms {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .platform-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 22px;
+    background: var(--color-white);
+    color: var(--color-contrast);
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.005em;
+    transition: transform var(--dur-fast) var(--ease-out),
+                background-color var(--dur-base) var(--ease-out),
+                border-color var(--dur-base) var(--ease-out),
+                color var(--dur-base) var(--ease-out);
+    position: relative;
+  }
+  .platform-btn:hover {
+    background: var(--color-contrast);
+    color: var(--color-white);
+    border-color: var(--color-contrast);
+  }
+  .platform-btn:active { transform: scale(0.985); }
+  .platform-btn .pb-icon {
+    display: inline-flex;
+    width: 28px; height: 28px;
+    align-items: center; justify-content: center;
+    flex: none;
+  }
+  .platform-btn .pb-icon svg { width: 100%; height: 100%; }
+  .platform-btn .pb-label {
+    flex: 1;
+    text-align: left;
+  }
+  .platform-btn .pb-follow {
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: color var(--dur-base) var(--ease-out);
+  }
+  .platform-btn:hover .pb-follow { color: currentColor; }
+  .platform-btn .pb-follow svg {
+    width: 14px; height: 14px;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .platform-btn:hover .pb-follow svg { transform: translateX(3px); }
+
+  /* Grid variant on desktop for minimal layout */
+  @media (min-width: 900px) {
+    .layout-minimal .platforms,
+    .layout-editorial .platforms,
+    .layout-accent .platforms {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .layout-minimal .platform-btn,
+    .layout-editorial .platform-btn,
+    .layout-accent .platform-btn {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      min-height: 124px;
+    }
+    .layout-minimal .platform-btn .pb-label,
+    .layout-editorial .platform-btn .pb-label,
+    .layout-accent .platform-btn .pb-label {
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+    .layout-minimal .platform-btn .pb-row,
+    .layout-editorial .platform-btn .pb-row,
+    .layout-accent .platform-btn .pb-row {
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+  }
+
+  /* ───── Divider ───── */
+  .divider-label {
+    display: flex; align-items: center; gap: 14px;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+  }
+  .divider-label::before,
+  .divider-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--hair);
+  }
+
+  /* ───── Feature CTA (secondary but prominent) ───── */
+  .cta-feature {
+    display: inline-flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 20px 24px 20px 26px;
+    background: var(--color-contrast);
+    color: var(--color-white);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.005em;
+    transition: transform var(--dur-fast) var(--ease-out),
+                background-color var(--dur-base) var(--ease-out),
+                box-shadow var(--dur-base) var(--ease-out);
+  }
+  .cta-feature:hover {
+    background: var(--color-primary);
+    box-shadow: var(--shadow-glow-magenta);
+  }
+  .cta-feature:active { transform: scale(0.985); }
+  .cta-feature .cta-arrow {
+    display: inline-flex;
+    width: 28px; height: 28px;
+    align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--color-contrast);
+    transition: transform var(--dur-base) var(--ease-out),
+                background-color var(--dur-base) var(--ease-out);
+  }
+  .cta-feature:hover .cta-arrow {
+    background: var(--color-highlight);
+    transform: translateX(4px);
+  }
+  .cta-feature .cta-arrow svg { width: 14px; height: 14px; }
+  .cta-feature .cta-copy {
+    display: flex; flex-direction: column; gap: 2px;
+    text-align: left;
+  }
+  .cta-feature .cta-sub {
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* ───── Footer ───── */
+  footer {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    footer { padding: 32px 48px; }
+  }
+  .layout-accent footer { color: rgba(0,0,0,0.55); }
+
+  /* Focus */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+  .layout-accent :focus-visible { outline-color: var(--color-contrast); }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="nass/tweaks-panel.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "layout": "minimal",
+  "scriptAccent": true,
+  "buttonArrangement": "list"
+}/*EDITMODE-END*/;
+
+// Icons
+const SpotifyIcon = () => (
+  <svg viewBox="0 0 18 18" width="28" height="28" fill="none" aria-hidden="true">
+    <path d="M 9 0 C 4.03 0 0 4.029 0 9 C 0 13.971 4.03 18 9 18 C 13.97 18 18 13.971 18 9 C 18 4.029 13.97 0 9 0 Z M 13.391 12.974 C 13.246 13.23 12.98 13.374 12.706 13.374 C 12.578 13.374 12.446 13.342 12.325 13.274 C 11.201 12.644 9.976 12.259 8.682 12.127 C 7.385 11.998 6.105 12.129 4.875 12.522 C 4.465 12.653 4.023 12.426 3.892 12.015 C 3.76 11.603 3.987 11.163 4.399 11.031 C 5.834 10.573 7.33 10.417 8.84 10.571 C 10.349 10.724 11.778 11.174 13.09 11.909 C 13.467 12.12 13.602 12.597 13.391 12.974 Z M 14.468 10.24 C 14.329 10.508 14.056 10.662 13.774 10.662 C 13.651 10.662 13.529 10.634 13.413 10.573 C 12.031 9.853 10.54 9.408 8.975 9.249 C 7.399 9.088 5.838 9.228 4.332 9.663 C 3.916 9.781 3.483 9.543 3.364 9.127 C 3.244 8.712 3.484 8.278 3.899 8.158 C 5.598 7.669 7.36 7.512 9.134 7.692 C 10.895 7.871 12.578 8.373 14.137 9.185 C 14.519 9.385 14.669 9.857 14.468 10.24 Z M 14.858 7.966 C 14.741 7.966 14.622 7.94 14.509 7.884 C 12.87 7.067 11.107 6.558 9.267 6.371 C 7.425 6.182 5.592 6.328 3.818 6.802 C 3.401 6.913 2.973 6.665 2.861 6.247 C 2.749 5.83 2.997 5.401 3.416 5.289 C 5.373 4.767 7.396 4.607 9.427 4.814 C 11.455 5.019 13.399 5.581 15.207 6.483 C 15.595 6.676 15.751 7.146 15.559 7.532 C 15.423 7.808 15.146 7.966 14.858 7.966 Z" fill="currentColor" fillRule="nonzero"/>
+  </svg>
+);
+const AppleIcon = () => (
+  <svg viewBox="0 0 15.162 18" width="26" height="28" fill="none" aria-hidden="true">
+    <path d="M 14.844 14.027 C 14.572 14.656 14.25 15.235 13.876 15.767 C 13.367 16.493 12.951 16.995 12.63 17.274 C 12.132 17.732 11.599 17.966 11.027 17.98 C 10.617 17.98 10.123 17.863 9.547 17.626 C 8.97 17.391 8.439 17.274 7.954 17.274 C 7.445 17.274 6.9 17.391 6.316 17.626 C 5.731 17.863 5.26 17.986 4.9 17.998 C 4.352 18.022 3.807 17.781 3.262 17.274 C 2.914 16.971 2.479 16.451 1.958 15.714 C 1.399 14.927 0.939 14.015 0.579 12.975 C 0.193 11.852 0 10.764 0 9.711 C 0 8.505 0.261 7.464 0.783 6.593 C 1.193 5.892 1.739 5.34 2.422 4.934 C 3.105 4.529 3.844 4.322 4.639 4.309 C 5.074 4.309 5.644 4.443 6.353 4.708 C 7.06 4.973 7.514 5.108 7.713 5.108 C 7.861 5.108 8.366 4.95 9.22 4.637 C 10.029 4.346 10.711 4.225 11.27 4.273 C 12.784 4.395 13.922 4.992 14.678 6.068 C 13.324 6.888 12.654 8.038 12.667 9.512 C 12.68 10.661 13.096 11.616 13.915 12.375 C 14.286 12.728 14.701 13 15.162 13.193 C 15.062 13.483 14.956 13.761 14.844 14.027 L 14.844 14.027 Z M 11.371 0.36 C 11.371 1.26 11.042 2.101 10.386 2.879 C 9.595 3.804 8.638 4.338 7.601 4.254 C 7.588 4.146 7.58 4.032 7.58 3.913 C 7.58 3.048 7.956 2.124 8.624 1.367 C 8.958 0.985 9.382 0.666 9.896 0.412 C 10.41 0.162 10.895 0.024 11.352 0 C 11.365 0.12 11.371 0.241 11.371 0.36 L 11.371 0.36 Z" fill="currentColor" fillRule="nonzero"/>
+  </svg>
+);
+const YouTubeIcon = () => (
+  <svg viewBox="0 0 18 13" width="28" height="20" fill="none" aria-hidden="true">
+    <path d="M 17.821 2.805 C 17.821 2.805 17.645 1.531 17.104 0.971 C 16.418 0.235 15.652 0.231 15.3 0.188 C 12.783 0 9.004 0 9.004 0 L 8.996 0 C 8.996 0 5.217 0 2.7 0.188 C 2.348 0.231 1.582 0.235 0.896 0.971 C 0.355 1.531 0.183 2.805 0.183 2.805 C 0.183 2.805 0 4.303 0 5.798 L 0 7.199 C 0 8.693 0.179 10.191 0.179 10.191 C 0.179 10.191 0.355 11.466 0.893 12.025 C 1.579 12.762 2.479 12.736 2.879 12.816 C 4.321 12.957 9 13 9 13 C 9 13 12.783 12.993 15.3 12.809 C 15.652 12.765 16.418 12.762 17.104 12.025 C 17.645 11.466 17.821 10.191 17.821 10.191 C 17.821 10.191 18 8.697 18 7.199 L 18 5.798 C 18 4.303 17.821 2.805 17.821 2.805 Z M 7.14 8.899 L 7.14 3.704 L 12.002 6.31 L 7.14 8.899 Z" fill="currentColor" fillRule="nonzero"/>
+  </svg>
+);
+const ArrowIcon = ({ size = 14 }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+const PLATFORMS = [
+  { id: "spotify",   name: "Spotify",       Icon: SpotifyIcon, href: "#" },
+  { id: "apple",     name: "Apple Music",   Icon: AppleIcon,   href: "#" },
+  { id: "youtube",   name: "YouTube Music", Icon: YouTubeIcon, href: "#" },
+];
+
+function PlatformButton({ name, Icon, href, gridMode }) {
+  const inner = gridMode ? (
+    <>
+      <span className="pb-row">
+        <span className="pb-icon"><Icon/></span>
+        <span className="pb-follow">Follow <ArrowIcon size={14}/></span>
+      </span>
+      <span className="pb-label">{name}</span>
+    </>
+  ) : (
+    <>
+      <span className="pb-icon"><Icon/></span>
+      <span className="pb-label">{name}</span>
+      <span className="pb-follow">Follow <ArrowIcon size={14}/></span>
+    </>
+  );
+  return <a className="platform-btn" href={href}>{inner}</a>;
+}
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const { layout, scriptAccent } = tweaks;
+
+  // Desktop: always render in grid-style 3-up. Mobile: stacked.
+  const [isDesktop, setIsDesktop] = useState(
+    typeof window !== "undefined" && window.matchMedia("(min-width: 900px)").matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 900px)");
+    const handler = e => setIsDesktop(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  const layoutClass = `layout-${layout}`;
+
+  // Render headline with optional script accent
+  const renderHeadline = () => {
+    if (layout === "editorial") {
+      return scriptAccent
+        ? <h1 className="headline"><em>Nastya&rsquo;s</em><br/>Playlist</h1>
+        : <h1 className="headline">Nastya's<br/>Playlist</h1>;
+    }
+    // minimal + accent
+    return scriptAccent
+      ? <h1 className="headline">
+          <em>Nastya&rsquo;s</em>
+          <br/>Playlist
+        </h1>
+      : <h1 className="headline">Nastya's Playlist</h1>;
+  };
+
+  return (
+    <div className={`page ${layoutClass}`} data-screen-label="01 Playlist">
+      <header className="topbar">
+        <img className="mark" src="nass/nass-logo.svg" alt="NɅSS"/>
+      </header>
+
+      <main>
+        <div className="stage">
+          <div>
+            <span className="eyebrow"><span className="pulse"></span>Now playing</span>
+            {renderHeadline()}
+            <p className="subline" style={{ marginTop: 12 }}>
+              The freshest tracks Nastya moves to — updated regularly
+            </p>
+          </div>
+
+          <div className="platforms">
+            {PLATFORMS.map(p => (
+              <PlatformButton key={p.id} {...p} gridMode={isDesktop}/>
+            ))}
+          </div>
+
+          <div>
+            <p className="divider-label">Are you an artist?</p>
+            <a className="cta-feature" href="artists.html" style={{ marginTop: 14 }}>
+              <span className="cta-copy">
+                <span className="cta-sub">For artists &amp; labels</span>
+                <span>Get Your Song Featured</span>
+              </span>
+              <span className="cta-arrow"><ArrowIcon size={14}/></span>
+            </a>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <img className="mark" src="nass/nass-logo.svg" alt="NɅSS" style={{ height: 12, width: "auto", display: "block" }}/>
+        <span>© 2026</span>
+      </footer>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection title="Layout">
+          <TweakRadio
+            label="Visual direction"
+            value={layout}
+            onChange={v => setTweak('layout', v)}
+            options={[
+              { value: "minimal",   label: "Minimal" },
+              { value: "editorial", label: "Editorial" },
+              { value: "accent",    label: "Accent" },
+            ]}
+          />
+          <TweakToggle
+            label="Script accent on 'Nastya's'"
+            value={scriptAccent}
+            onChange={v => setTweak('scriptAccent', v)}
+          />
+        </TweakSection>
+      </TweaksPanel>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+
+</body>
+</html>

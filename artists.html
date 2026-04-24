@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Get Your Music Featured — NɅSS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Smooch&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="nass/colors_and_type.css"/>
+<style>
+  :root {
+    --surface: var(--color-white);
+    --ink: var(--color-contrast);
+    --muted: var(--color-grey-60);
+    --hair: var(--color-grey-line);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--surface); color: var(--ink); font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+  body { min-height: 100vh; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; border: 0; background: none; cursor: pointer; color: inherit; }
+
+  /* ───── Page shell ───── */
+  .page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  /* ───── Top bar ───── */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 20px 0;
+  }
+  .topbar .mark { height: 16px; width: auto; display: block; }
+  .topbar .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-ui); font-weight: 600;
+    font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted);
+    transition: color var(--dur-base) var(--ease-out);
+  }
+  .topbar .back:hover { color: var(--color-contrast); }
+  .topbar .back svg {
+    width: 14px; height: 14px;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .topbar .back:hover svg { transform: translateX(-3px); }
+  @media (min-width: 1080px) {
+    .topbar { padding: 32px 48px 0; }
+    .topbar .mark { height: 20px; }
+  }
+
+  /* ───── Main ───── */
+  main { display: flex; align-items: flex-start; justify-content: center; padding: 24px 20px 32px; }
+  .stage {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  @media (min-width: 1080px) {
+    main { padding: 40px 48px; align-items: center; }
+    .stage { max-width: 1040px; gap: 48px; }
+  }
+
+  /* ── Hero ── */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .eyebrow .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 0 var(--color-primary);
+    animation: pulse 1.8s var(--ease-out) infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 56, 255, 0.45); }
+    100% { box-shadow: 0 0 0 10px rgba(0, 56, 255, 0); }
+  }
+
+  .hero { display: flex; flex-direction: column; gap: 12px; }
+  .headline {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: clamp(38px, 9vw, 68px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin: 0;
+    text-wrap: balance;
+    max-width: 16ch;
+  }
+  .headline em {
+    font-style: normal;
+    font-family: var(--font-script);
+    font-weight: 400;
+    -webkit-text-stroke: 0.5px currentColor;
+    letter-spacing: 0;
+    font-size: 1.1em;
+    line-height: 0.85;
+    display: inline-block;
+    transform: translateY(0.02em) rotate(-4deg);
+    color: var(--color-primary);
+    margin-right: 0.08em;
+  }
+  @media (min-width: 1080px) {
+    .headline em {
+      -webkit-text-stroke: 0;
+      font-size: 1.15em;
+      line-height: 0.6;
+      transform: translateY(0.08em) rotate(-4deg);
+      margin-right: 0.1em;
+    }
+  }
+  .subline {
+    font-family: var(--font-ui);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 40ch;
+    text-wrap: pretty;
+    margin: 0;
+  }
+  @media (min-width: 1080px) {
+    .subline { font-size: 19px; }
+  }
+
+  /* ── Packages grid ── */
+  .packages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  @media (min-width: 1080px) {
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+  }
+
+  .pkg {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    background: var(--color-white);
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--dur-base) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+    position: relative;
+    overflow: hidden;
+  }
+  .pkg:hover { border-color: var(--color-contrast); }
+  @media (min-width: 1080px) {
+    .pkg { padding: 24px 22px 26px; }
+  }
+  .pkg-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .pkg-tag {
+    display: inline-flex; align-items: center;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-black-6);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-contrast);
+  }
+  .pkg-index {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 150%;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--color-grey-60);
+    letter-spacing: 0.02em;
+  }
+  .pkg-title {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0 0 14px;
+    color: var(--color-contrast);
+  }
+  @media (min-width: 1080px) {
+    .pkg-title { font-size: 24px; margin-bottom: 18px; }
+  }
+  .pkg-features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .pkg-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 14.5px;
+    line-height: 1.35;
+    color: var(--color-contrast);
+  }
+  .pkg-features .tick {
+    flex: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-white);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .pkg-features .tick svg { width: 10px; height: 10px; }
+
+  /* ── Custom block — visually distinct ── */
+  .custom {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px 24px 26px;
+    background: var(--color-contrast);
+    color: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  @media (min-width: 1080px) {
+    .custom {
+      padding: 36px 40px 34px;
+      gap: 24px;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+  .custom::before {
+    content: "";
+    position: absolute;
+    inset: auto -30% -60% auto;
+    width: 80%; aspect-ratio: 1;
+    background: var(--color-primary);
+    filter: blur(70px);
+    opacity: 0.55;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .custom::after {
+    content: "";
+    position: absolute;
+    inset: -40% auto auto -20%;
+    width: 55%; aspect-ratio: 1;
+    background: var(--signal-magenta);
+    filter: blur(80px);
+    opacity: 0.35;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .custom-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .custom-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-highlight);
+  }
+  .custom-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--color-highlight);
+  }
+  .custom-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 150%;
+    font-size: clamp(34px, 8vw, 54px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin: 0;
+    max-width: 14ch;
+  }
+  .custom-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: 440px;
+  }
+  .custom-list li {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1;
+    padding: 9px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.92);
+    white-space: nowrap;
+  }
+
+  /* ── CTA ── */
+  .cta-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  @media (min-width: 1080px) {
+    .cta-wrap { align-items: center; }
+  }
+  .cta-note {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+  }
+  .cta-ig {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 12px;
+    padding: 20px 28px;
+    background: var(--color-contrast);
+    color: var(--color-white);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.005em;
+    transition: transform var(--dur-fast) var(--ease-out),
+                background-color var(--dur-base) var(--ease-out),
+                box-shadow var(--dur-base) var(--ease-out);
+    width: 100%;
+  }
+  @media (min-width: 1080px) {
+    .cta-ig {
+      width: auto;
+      min-width: 340px;
+      padding: 22px 36px;
+      font-size: 18px;
+    }
+  }
+  .cta-ig:hover {
+    background: var(--color-primary);
+    box-shadow: var(--shadow-glow-magenta);
+  }
+  .cta-ig:active { transform: scale(0.985); }
+  .cta-ig .ig-icon {
+    display: inline-flex;
+    width: 22px; height: 22px;
+    align-items: center; justify-content: center;
+  }
+  .cta-ig .ig-icon svg { width: 100%; height: 100%; }
+  .cta-ig .ig-arrow {
+    display: inline-flex;
+    width: 18px; height: 18px;
+    align-items: center; justify-content: center;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .cta-ig:hover .ig-arrow { transform: translateX(4px); }
+
+  /* ───── Footer ───── */
+  footer {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  @media (min-width: 1080px) {
+    footer { padding: 32px 48px; }
+  }
+  footer .mark { height: 12px; width: auto; display: block; }
+
+  /* Focus */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page" data-screen-label="02 Artists">
+  <header class="topbar">
+    <img class="mark" src="nass/nass-logo.svg" alt="NɅSS"/>
+    <a class="back" href="index.html" aria-label="Back to playlist">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Back</span>
+    </a>
+  </header>
+
+  <main>
+    <div class="stage">
+
+      <section class="hero">
+        <span class="eyebrow"><span class="pulse"></span>For artists &amp; labels</span>
+        <h1 class="headline">Get Your Music in Front of <em>Millions</em></h1>
+        <p class="subline">Choose a format — we'll handle the rest</p>
+      </section>
+
+      <section class="packages" aria-label="Placement packages">
+        <article class="pkg">
+          <div class="pkg-top">
+            <span class="pkg-tag">Starter</span>
+            <span class="pkg-index">01</span>
+          </div>
+          <h2 class="pkg-title">Playlist Placement</h2>
+          <ul class="pkg-features">
+            <li>
+              <span class="tick"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5.2l2.2 2.2L8 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Your track added to Nastya's official playlist across all platforms</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="pkg">
+          <div class="pkg-top">
+            <span class="pkg-tag">Standard</span>
+            <span class="pkg-index">02</span>
+          </div>
+          <h2 class="pkg-title">Content Package</h2>
+          <ul class="pkg-features">
+            <li>
+              <span class="tick"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5.2l2.2 2.2L8 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Playlist placement</span>
+            </li>
+            <li>
+              <span class="tick"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5.2l2.2 2.2L8 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Instagram Reel</span>
+            </li>
+            <li>
+              <span class="tick"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5.2l2.2 2.2L8 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Stories</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="pkg">
+          <div class="pkg-top">
+            <span class="pkg-tag">Premium</span>
+            <span class="pkg-index">03</span>
+          </div>
+          <h2 class="pkg-title">Full Promo</h2>
+          <ul class="pkg-features">
+            <li>
+              <span class="tick"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5.2l2.2 2.2L8 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Playlist placement</span>
+            </li>
+            <li>
+              <span class="tick"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5.2l2.2 2.2L8 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Instagram Reel</span>
+            </li>
+            <li>
+              <span class="tick"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5.2l2.2 2.2L8 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>YouTube video</span>
+            </li>
+            <li>
+              <span class="tick"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 5.2l2.2 2.2L8 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span>Stories across multiple platforms</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="custom" aria-label="Custom packages">
+        <div class="custom-head">
+          <span class="custom-eyebrow"><span class="custom-dot"></span>Custom</span>
+          <h2 class="custom-title">Collabs &amp; Campaigns</h2>
+        </div>
+        <ul class="custom-list">
+          <li>Music video appearance</li>
+          <li>Brand campaigns</li>
+          <li>Exclusive formats</li>
+          <li>Long-term partnerships</li>
+        </ul>
+      </section>
+
+      <div class="cta-wrap">
+        <a class="cta-ig" href="https://instagram.com/" target="_blank" rel="noopener">
+          <span class="ig-icon" aria-hidden="true">
+            <svg viewBox="0 0 18 18" fill="none">
+              <path d="M 9.005 1.621 C 11.411 1.621 11.696 1.632 12.643 1.674 C 13.522 1.712 13.997 1.86 14.313 1.983 C 14.732 2.145 15.035 2.342 15.348 2.655 C 15.664 2.971 15.858 3.27 16.02 3.689 C 16.143 4.005 16.29 4.483 16.329 5.359 C 16.371 6.308 16.382 6.593 16.382 8.995 C 16.382 11.4 16.371 11.685 16.329 12.631 C 16.29 13.51 16.143 13.984 16.02 14.301 C 15.858 14.719 15.661 15.022 15.348 15.335 C 15.031 15.651 14.732 15.845 14.313 16.006 C 13.997 16.129 13.518 16.277 12.643 16.316 C 11.693 16.358 11.408 16.368 9.005 16.368 C 6.599 16.368 6.314 16.358 5.368 16.316 C 4.489 16.277 4.014 16.129 3.697 16.006 C 3.278 15.845 2.976 15.648 2.663 15.335 C 2.346 15.018 2.153 14.719 1.991 14.301 C 1.868 13.984 1.72 13.506 1.681 12.631 C 1.639 11.681 1.629 11.396 1.629 8.995 C 1.629 6.59 1.639 6.305 1.681 5.359 C 1.72 4.48 1.868 4.005 1.991 3.689 C 2.153 3.27 2.35 2.968 2.663 2.655 C 2.979 2.338 3.278 2.145 3.697 1.983 C 4.014 1.86 4.492 1.712 5.368 1.674 C 6.314 1.632 6.599 1.621 9.005 1.621 Z M 9.005 0 C 6.56 0 6.254 0.011 5.294 0.053 C 4.337 0.095 3.679 0.25 3.11 0.471 C 2.515 0.703 2.012 1.009 1.513 1.512 C 1.01 2.011 0.704 2.514 0.471 3.105 C 0.25 3.678 0.095 4.332 0.053 5.289 C 0.011 6.252 0 6.558 0 9.002 C 0 11.446 0.011 11.752 0.053 12.711 C 0.095 13.668 0.25 14.325 0.471 14.895 C 0.704 15.489 1.01 15.992 1.513 16.492 C 2.012 16.991 2.515 17.3 3.106 17.529 C 3.679 17.75 4.334 17.905 5.291 17.947 C 6.251 17.989 6.557 18 9.002 18 C 11.447 18 11.753 17.989 12.713 17.947 C 13.67 17.905 14.328 17.75 14.897 17.529 C 15.488 17.3 15.991 16.991 16.491 16.492 C 16.99 15.992 17.3 15.489 17.529 14.899 C 17.75 14.325 17.905 13.671 17.947 12.715 C 17.989 11.755 18 11.449 18 9.005 C 18 6.561 17.989 6.256 17.947 5.296 C 17.905 4.339 17.75 3.682 17.529 3.112 C 17.307 2.514 17.001 2.011 16.498 1.512 C 15.998 1.013 15.495 0.703 14.904 0.475 C 14.331 0.253 13.677 0.098 12.72 0.056 C 11.756 0.011 11.45 0 9.005 0 Z" fill="currentColor" fill-rule="nonzero"/>
+              <path d="M 9.005 4.378 C 6.451 4.378 4.38 6.449 4.38 9.002 C 4.38 11.555 6.451 13.626 9.005 13.626 C 11.559 13.626 13.631 11.555 13.631 9.002 C 13.631 6.449 11.559 4.378 9.005 4.378 Z M 9.005 12.001 C 7.348 12.001 6.005 10.658 6.005 9.002 C 6.005 7.346 7.348 6.002 9.005 6.002 C 10.662 6.002 12.006 7.346 12.006 9.002 C 12.006 10.658 10.662 12.001 9.005 12.001 Z" fill="currentColor" fill-rule="nonzero"/>
+              <path d="M 14.894 4.195 C 14.894 4.793 14.408 5.275 13.814 5.275 C 13.216 5.275 12.734 4.789 12.734 4.195 C 12.734 3.597 13.219 3.116 13.814 3.116 C 14.408 3.116 14.894 3.601 14.894 4.195 Z" fill="currentColor" fill-rule="nonzero"/>
+            </svg>
+          </span>
+          <span>Inquire via Instagram</span>
+          <span class="ig-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <img class="mark" src="nass/nass-logo.svg" alt="NɅSS"/>
+    <span>© 2026</span>
+  </footer>
+</div>
+
+</body>
+</html>
